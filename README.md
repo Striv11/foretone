@@ -35,6 +35,9 @@ bash check.sh        # fmt, clippy, tests
 
 ## Demo
 Status: **CLI demo and browser playground available.** Browser: build the wasm (`cargo build --release -p foretone-wasm --target wasm32-unknown-unknown`), copy `foretone_wasm.wasm` to `web/pkg/`, then serve `web/` over http (e.g. `python3 -m http.server -d web`). Tap the keys or use A–K; type a sequence and press Play. Shortcuts: `1` dream (the model free-runs 16 notes, without learning from them), `2` new phrase, `3` reset. Below the bars you get a prediction-error trace and a heatmap of the latent units over the last 24 notes.
+![Playground after learning a tune and hearing a wrong note](docs/learned.png)
+*After ~60 repeats of C D E G E D C C: the model expects G after C D E (top bar), and a wrong C spikes the surprise trace.* Dark mode: [docs/dark.png](docs/dark.png). Browser e2e (`node web/test/e2e.mjs <wasm> [--shots dir]`, run by `check.sh` when Chromium exists) drives the real page over the DevTools protocol with no npm dependencies, and generated these screenshots.
+
 ```
 cargo run --release -p foretone-core --example melody
 ```
@@ -57,7 +60,7 @@ Expected output (abridged): mean surprise falls from ~1.3 to ~0.03 nats over 60 
 - [x] Note-name / MIDI / text encoders, binary serialization (Day 3)
 - [x] WASM bindings (Day 4)
 - [x] Playground UI (Day 5)
-- [~] Visualizations (latent heatmap, error trace, dream, shortcuts) done; e2e tests and screenshots pending (Day 6)
+- [x] Visualizations, e2e tests and screenshots (Day 6)
 - [ ] Performance budget and v1 (Day 7)
 
 ## License
